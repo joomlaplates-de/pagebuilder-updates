@@ -2,6 +2,12 @@
 
 Alle Änderungen am JP PageBuilder (Joomla 5/6, Astroid Framework). Neueste Version oben.
 
+## 0.24.0 – 2026-11-03
+
+- **Hilfe & Infos auf der Startseite:** Statt des Lizenz-Platzhalters zeigt die Startseite der Komponente jetzt Links
+  zum Handbuch (PDF), zum Support-Forum und zu diesem Changelog.
+- **Hinweis „Neue Version …“:** Der grüne Hinweis führt direkt zum Download im Kundenbereich.
+
 ## 0.23.24 – 2026-10-26
 
 - **Cookie-Banner und Popups blockieren den Builder nicht mehr:** In der Builder-Vorschau werden Cookie-Banner und
