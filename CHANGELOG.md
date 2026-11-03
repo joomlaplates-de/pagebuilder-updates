@@ -2,6 +2,12 @@
 
 Alle Änderungen am JP PageBuilder (Joomla 5/6, Astroid Framework). Neueste Version oben.
 
+## 0.24.2 – 2026-11-03
+
+- **Handbuch öffnet direkt im Browser:** Der Link „Handbuch (PDF)“ öffnet das PDF jetzt ohne GitHub-Oberfläche im
+  PDF-Betrachter des Browsers. Zusätzlich gibt es das Handbuch online zum Lesen:
+  https://joomlaplates-de.github.io/pagebuilder-updates/
+
 ## 0.24.1 – 2026-11-03
 
 - **Handbuch auf GitHub:** Der Link „Handbuch (PDF)“ auf der Startseite öffnet das Handbuch im öffentlichen
