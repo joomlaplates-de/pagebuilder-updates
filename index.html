@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JP PageBuilder – Dokumentation</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 20mm 18mm;
+  @bottom-left { content: "JP PageBuilder 0.23.17 · Dokumentation"; font: 8pt "Segoe UI", Arial, sans-serif; color: #8a8fa3; }
+  @bottom-right { content: "Seite " counter(page) " von " counter(pages); font: 8pt "Segoe UI", Arial, sans-serif; color: #8a8fa3; } }
+@page cover { margin: 0; @bottom-left { content: none } @bottom-right { content: none } }
+:root { --accent:#6858ec; --accent-soft:#eeecfd; --ink:#1e2130; --muted:#5d6275; --line:#dfe1ea; --warn:#fff6e5; --warn-line:#f0b44c; }
+* { box-sizing: border-box; }
+body { margin:0; font: 10.2pt/1.55 "Segoe UI", Arial, sans-serif; color: var(--ink); }
+h1, h2, h3 { line-height:1.25; color: var(--ink); }
+h2 { font-size: 18pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid var(--accent); break-after: avoid; }
+h2 .num { color: var(--accent); margin-right: 3mm; }
+h3 { font-size: 12pt; margin: 5mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+section.chapter { break-before: page; }
+.cover { page: cover; height: 297mm; background: linear-gradient(160deg,#1d1f2b 0%,#2b2550 60%,#4b3fb3 100%); color:#fff; padding: 36mm 24mm; position: relative; }
+.cover .brand { letter-spacing: .25em; font-size: 9pt; color:#c9c4ff; }
+.cover h1 { color:#fff; font-size: 38pt; margin: 8mm 0 4mm; }
+.cover .sub { font-size: 15pt; color:#dcd9ff; max-width: 150mm; }
+.cover .meta { position:absolute; left:24mm; bottom: 26mm; font-size: 10pt; color:#c9c4ff; line-height:1.8; }
+.cover .shot { position:absolute; left: 24mm; top: 112mm; width: 162mm; border-radius: 3mm; box-shadow: 0 6mm 18mm rgba(0,0,0,.5); }
+.toc { list-style:none; padding:0; }
+.toc li { display:flex; gap: 3mm; padding: 1.6mm 0; border-bottom: 1px dotted var(--line); }
+.toc li span:first-child { color: var(--accent); font-weight:600; width: 8mm; }
+figure { margin: 3mm 0 5mm; break-inside: avoid; text-align:center; }
+figure img { max-width: 100%; border: 1px solid var(--line); border-radius: 2mm; }
+figure.mid img { max-width: 128mm; }
+figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 1.5mm; }
+table { width:100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.2pt; }
+th, td { text-align:left; vertical-align: top; padding: 1.8mm 2.2mm; border-bottom: 1px solid var(--line); }
+th { background: var(--accent-soft); font-weight: 600; }
+tr { break-inside: avoid; }
+table.compact th, table.compact td { padding: 1.1mm 2mm; font-size: 8.6pt; }
+.note { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 3mm 4mm; margin: 3mm 0 4mm; border-radius: 0 2mm 2mm 0; break-inside: avoid; }
+.warn { background: var(--warn); border-left-color: var(--warn-line); }
+.note strong:first-child { display:block; margin-bottom: 1mm; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background:#f3f4f8; padding: .2mm 1.2mm; border-radius: 1mm; }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps li { counter-increment: s; position: relative; padding-left: 9mm; margin-bottom: 2.4mm; }
+.steps li::before { content: counter(s); position:absolute; left:0; top:0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--accent); color:#fff; font-size: 8.5pt; font-weight:700; text-align:center; line-height: 6mm; }
+.btn { display:inline-block; font-size: 8.8pt; padding: .2mm 2mm; border:1px solid var(--line); border-radius: 1.2mm; background:#f7f7fb; white-space: nowrap; }
+.lead { font-size: 11.2pt; color: var(--muted); }
+.cols { columns: 2; column-gap: 7mm; }
+.cols > * { break-inside: avoid; }
+.new { font-size: 9pt; color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="brand">JOOMLAPLATES · ASTROID</div>
+  <h1>JP PageBuilder</h1>
+  <div class="sub">Benutzer- und Administratorhandbuch für den visuellen Seiten-Editor für Joomla 5 und 6 mit dem Astroid Framework</div>
+  <img class="shot" src="img/uebersicht.jpg" alt="">
+  <div class="meta">Version 0.23.17<br>Stand: 23. Oktober 2026<br>Joomlaplates</div>
+</div>
+
+<section class="chapter">
+  <h2>Inhalt</h2>
+  <ol class="toc">
+    <li><span>1</span><span>Überblick</span></li>
+    <li><span>2</span><span>Voraussetzungen und Installation</span></li>
+    <li><span>3</span><span>Berechtigungen</span></li>
+    <li><span>4</span><span>Dashboard</span></li>
+    <li><span>5</span><span>Die Arbeitsoberfläche</span></li>
+    <li><span>6</span><span>Entwurf, Übernehmen und Verwerfen</span></li>
+    <li><span>7</span><span>Backup – der Rücksetzpunkt</span></li>
+    <li><span>8</span><span>Struktur und Layout bearbeiten</span></li>
+    <li><span>9</span><span>Design: global und je Bereich</span></li>
+    <li><span>10</span><span>Inhalte bearbeiten</span></li>
+    <li><span>11</span><span>Inhalte einfügen: Vorlagen und Joomla-Module</span></li>
+    <li><span>12</span><span>Themes-Bibliothek</span></li>
+    <li><span>13</span><span>Gerätegrößen und Vorschau</span></li>
+    <li><span>14</span><span>Sicherheit und Datenschutz</span></li>
+    <li><span>15</span><span>Häufige Fragen und Problemlösung</span></li>
+    <li><span>16</span><span>Technischer Anhang</span></li>
+  </ol>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">1</span>Überblick</h2>
+  <p class="lead">JP PageBuilder macht Joomla-Seiten mit Astroid-Template direkt in der Seitenvorschau bearbeitbar: Inhalte, Layout und Design ändern Sie dort, wo Sie sie sehen.</p>
+  <p>Der PageBuilder arbeitet mit dem, was Ihre Website ohnehin verwendet – dem Astroid-Layout des Template-Stils und normalen Joomla-Modulen. Es gibt kein eigenes Seitenformat: Was Sie im PageBuilder anlegen, bleibt auch ohne ihn als Astroid-Layout und Joomla-Modul erhalten und kann weiterhin in Joomla und im Astroid-Template-Manager bearbeitet werden.</p>
+  <h3>Was Sie damit tun können</h3>
+  <ul>
+    <li>Eine veröffentlichte Joomla-Seite auswählen und in einer vollständigen Live-Vorschau bearbeiten.</li>
+    <li>Abschnitte, Zeilen, Spalten und Elemente des Astroid-Layouts auswählen, verschieben, duplizieren, hinzufügen und entfernen.</li>
+    <li>Farben, Schriften, Hintergründe, Abstände und Spaltenbreiten anpassen – auf Wunsch je Gerätegröße.</li>
+    <li>Texte, Astroid-Widgets und JP-Vorlagen direkt bearbeiten.</li>
+    <li>27 fertige Vorlagen – darunter Termine, Video und Karte mit datenschutzfreundlichem Zwei-Klick-Laden – oder Kopien vorhandener Joomla-Module einfügen.</li>
+    <li>Alle Änderungen zuerst als privaten Entwurf sammeln und erst mit <span class="btn">Übernehmen</span> veröffentlichen.</li>
+  </ul>
+  <h3>Bestandteile des Pakets</h3>
+  <table>
+    <tr><th style="width:38%">Erweiterung</th><th>Aufgabe</th></tr>
+    <tr><td>Komponente <code>com_jppagebuilder</code></td><td>Dashboard, Builder-Oberfläche, Speichern von Entwürfen, Backups und Themes.</td></tr>
+    <tr><td>System-Plugin „JP PageBuilder Preview“</td><td>Erzeugt die abgesicherte Vorschau mit Ihren Entwürfen und stellt JP-Vorlagen auf der Website dar.</td></tr>
+    <tr><td>Astroid-Plugin „JP PageBuilder Widgets“</td><td>Macht die JP-Vorlagen als native Astroid-Elemente verfügbar.</td></tr>
+  </table>
+  <p>Beide Plugins werden bei der Installation automatisch aktiviert. Sie lassen sich nicht einzeln deinstallieren, solange das Paket installiert ist.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">2</span>Voraussetzungen und Installation</h2>
+  <table>
+    <tr><th style="width:38%">Voraussetzung</th><th>Hinweis</th></tr>
+    <tr><td>Joomla 5.x oder 6.x</td><td>Andere Versionen werden bei der Installation abgelehnt.</td></tr>
+    <tr><td>PHP 8.1 oder neuer</td><td>Joomla 6 verlangt selbst PHP 8.3.</td></tr>
+    <tr><td>MySQL oder MariaDB</td><td>PostgreSQL wird nicht unterstützt; die Installation bricht dann mit einer klaren Meldung ab.</td></tr>
+    <tr><td><b>Astroid Framework 3.5 oder neuer</b> (getestet mit 3.5.3) mit Astroid-Template</td><td>Bitte aktuell halten (siehe unten). Bearbeitet werden Template-Stile, deren Astroid-Layout unter <code>media/templates/site/&lt;template&gt;/params/</code> liegt.</td></tr>
+    <tr><td>Astroid Layout Module (<code>mod_astroid_layout</code>)</td><td>Wird für eingefügte Vorlagen und Widgets benötigt.</td></tr>
+  </table>
+  <h3>Installation und Update</h3>
+  <ol class="steps">
+    <li>Im Joomla-Backend <b>System → Installieren → Erweiterungen</b> öffnen.</li>
+    <li>Die Datei <code>JP-PageBuilder-0.23.17.zip</code> hochladen. Ein Update wird genauso installiert – vorhandene Daten bleiben erhalten.</li>
+    <li>Nach der Installation unter <b>Komponenten → JP PageBuilder</b> das Dashboard öffnen.</li>
+  </ol>
+  <div class="note warn"><strong>Astroid Framework aktuell halten</strong>Erforderlich ist Astroid 3.5 oder neuer (getestet mit 3.5.3). Mit älteren Versionen wie 3.3.8 klappen Menüs in der Vorschau nicht auf; die Website selbst ist nicht betroffen. Version prüfen unter <b>System → Verwalten → Erweiterungen</b> („Astroid“, Typ <i>Bibliothek</i>) – das <b>Framework</b> aktualisieren, nicht nur das Template.</div>
+  <div class="note"><strong>Vor einem Update</strong>Offene Entwürfe vorher übernehmen oder verwerfen. Sonst wird die automatische Umstellung älterer Vorlagen auf das nächste Update verschoben (mit Hinweis).</div>
+  <div class="note warn"><strong>Umstieg vom Vorgänger</strong>War früher „JP Astroid PageBuilder“ (<code>com_joomlaplatesai</code>) installiert, muss es zuerst deinstalliert werden. Die Installation weist darauf hin.</div>
+  <h3>Deinstallation</h3>
+  <p>Über <b>System → Verwalten → Erweiterungen</b> das Paket „JP PageBuilder“ deinstallieren. Die Tabellen <code>#__jpai_*</code> (Backups, Themes, Entwürfe) bleiben für eine Neuinstallation erhalten; übernommene Layouts und Module bleiben unverändert.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">3</span>Berechtigungen</h2>
+  <p>Der PageBuilder nutzt ausschließlich die Joomla-Berechtigungen. Was ein Benutzer sehen und ändern darf, hängt von diesen Rechten ab:</p>
+  <table>
+    <tr><th style="width:45%">Joomla-Recht</th><th>Erlaubt im PageBuilder</th></tr>
+    <tr><td>„Verwaltungszugriff“ (<code>core.manage</code>) auf JP PageBuilder</td><td>Dashboard und Builder öffnen, Vorschau ansehen.</td></tr>
+    <tr><td>„Bearbeiten“ (<code>core.edit</code>) auf Templates</td><td>Layout und Design ändern, Vorlagen einfügen, Backups und Themes anlegen.</td></tr>
+    <tr><td>„Bearbeiten“ auf das jeweilige Modul</td><td>Text und Widgets dieses Moduls ändern.</td></tr>
+    <tr><td>„Status bearbeiten“ (<code>core.edit.state</code>) auf Module</td><td>Module sortieren, von einer Seite entfernen, Backups zurückspielen.</td></tr>
+    <tr><td>„Erstellen“, „Bearbeiten“, „Status bearbeiten“ und „Löschen“ für Module</td><td>Vorlagen, Widgets und Joomla-Module einfügen (es entsteht jeweils ein neues Modul).</td></tr>
+  </table>
+  <p>Inhalte, die ein Benutzer nicht bearbeiten darf, werden ihm im PageBuilder nicht zur Bearbeitung angeboten. HTML-Eingaben werden mit den Joomla-Textfiltern der jeweiligen Benutzergruppe gefiltert (<b>System → Globale Konfiguration → Textfilter</b>).</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">4</span>Dashboard</h2>
+  <figure class="mid"><img src="img/dashboard.jpg" alt=""><figcaption>Dashboard der Komponente</figcaption></figure>
+  <ul>
+    <li><b>Pagebuilder öffnen</b> startet die Arbeitsoberfläche.</li>
+    <li><b>So funktioniert es</b> fasst den Ablauf in drei Schritten zusammen: Seite wählen, Inhalte und Design bearbeiten, prüfen und übernehmen.</li>
+    <li><b>Lizenz &amp; Website</b> zeigt die aktuelle Domain. Die Lizenzverknüpfung ist vorbereitet, aber noch ohne Funktion – es wird nichts gesendet oder geprüft.</li>
+    <li>Die Versionsnummer oben (z. B. <b>v0.23.17</b>) entspricht der installierten Komponente; in der Fußzeile sehen Sie, ob das Astroid Framework gefunden wurde.</li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">5</span>Die Arbeitsoberfläche</h2>
+  <figure class="mid"><img src="img/uebersicht.jpg" alt=""><figcaption>Builder mit ausgewähltem Modul: Vorschau mit Werkzeugleiste über der Auswahl, rechts der Inspektor</figcaption></figure>
+  <h3>Kopfzeile</h3>
+  <table class="compact">
+    <tr><th style="width:30%">Element</th><th>Funktion</th></tr>
+    <tr><td>Seite bearbeiten</td><td>Wählt die veröffentlichte Joomla-Seite (Menüeintrag), die bearbeitet wird. Angeboten werden öffentliche Seiten mit einem unterstützten Astroid-Stil.</td></tr>
+    <tr><td>Status</td><td>„Gespeicherter Stand“ oder „Entwurf · nicht veröffentlicht“.</td></tr>
+    <tr><td><span class="btn">Website</span></td><td>Öffnet die Seite im neuen Browser-Tab (veröffentlichter Stand).</td></tr>
+    <tr><td><span class="btn">Backup</span></td><td>Rücksetzpunkt erstellen oder zurückspielen (Kapitel 7).</td></tr>
+    <tr><td><span class="btn">Verwerfen</span> / <span class="btn">Übernehmen</span></td><td>Entwurf verwerfen oder auf der Website veröffentlichen (Kapitel 6).</td></tr>
+  </table>
+  <h3>Werkzeugleiste über der Vorschau</h3>
+  <table class="compact">
+    <tr><th style="width:30%">Element</th><th>Funktion</th></tr>
+    <tr><td><span class="btn">Bearbeiten</span></td><td>Bereiche per Klick in der Vorschau auswählen.</td></tr>
+    <tr><td><span class="btn">Website testen</span></td><td>Slideshows, Galerien, Menüs und andere Funktionen ausprobieren, ohne etwas auszuwählen.</td></tr>
+    <tr><td><span class="btn">Mehr Platz</span></td><td>Blendet die Seitenleisten aus, damit die Vorschau mehr Platz hat.</td></tr>
+    <tr><td><span class="btn">Einstellungen</span></td><td>Blendet den Inspektor für den ausgewählten Bereich ein oder aus.</td></tr>
+    <tr><td>Gerätegröße</td><td>Vorschau und Einstellungen für eine Bildschirmgröße (Kapitel 13).</td></tr>
+    <tr><td>Aktualisieren</td><td>Lädt die Vorschau neu.</td></tr>
+  </table>
+  <p>Die Zeile darunter zeigt den Pfad zum ausgewählten Bereich (z. B. <i>Website › Top A 1 Hintergrundbild › Zeile › Spalte 1</i>); jeder Eintrag ist anklickbar. Rechts steht der Template-Stil, dessen Layout bearbeitet wird.</p>
+  <h3>Linke Werkzeugleiste und Inspektor</h3>
+  <ul>
+    <li><b>Struktur</b> – Seitenaufbau als Baum mit Suchfeld und „Globales Design“ (Kapitel 8 und 9).</li>
+    <li><b>Vorlagen</b> – Dialog zum Einfügen von Inhalten (Kapitel 11).</li>
+    <li><b>Themes</b> – eigene Theme-Bibliothek (Kapitel 12).</li>
+    <li>Der <b>Inspektor</b> rechts zeigt den ausgewählten Bereich mit den Reitern <b>Layout</b>, <b>Design</b> und <b>Inhalt</b>.</li>
+  </ul>
+  <div class="note"><strong>Gemeinsam genutztes Layout</strong>Ein Astroid-Template-Stil kann von mehreren Seiten verwendet werden. Änderungen am Layout und Design wirken dann auf allen diesen Seiten. Der Inspektor weist mit dem Hinweis „Layout und Design dieses Astroid-Stils werden auf mehreren Seiten verwendet“ darauf hin.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">6</span>Entwurf, Übernehmen und Verwerfen</h2>
+  <p>Jede Änderung landet zuerst in einem <b>privaten Entwurf</b>. Die Website bleibt unverändert, bis Sie <span class="btn">Übernehmen</span> klicken. Andere Besucher und Redakteure sehen den Entwurf nicht.</p>
+  <ol class="steps">
+    <li>Seite wählen und Bereiche in der Vorschau anklicken.</li>
+    <li>Änderungen im Inspektor vornehmen oder Inhalte einfügen. Der Status wechselt auf „Entwurf · nicht veröffentlicht“. Die Vorschau zeigt den Entwurf.</li>
+    <li>Ergebnis in den Gerätegrößen prüfen und mit <span class="btn">Website testen</span> ausprobieren.</li>
+    <li><span class="btn">Übernehmen</span> schreibt alle Änderungen auf einmal: Astroid-Layout, Modulinhalte, Sortierung, neue Module (werden veröffentlicht) und Seitenzuordnungen.</li>
+    <li>Oder <span class="btn">Verwerfen</span>: Der Entwurf wird gelöscht, neu angelegte Module werden vollständig wieder entfernt.</li>
+  </ol>
+  <h3>Schutz vor Überschreiben</h3>
+  <p>Wird ein betroffenes Modul oder das Layout zwischenzeitlich in Joomla oder von einem anderen Benutzer geändert, wird beim Übernehmen nichts überschrieben. Sie erhalten stattdessen einen Hinweis, zum Beispiel „Ein Modul wurde inzwischen in Joomla geändert. Es wurde nichts überschrieben.“ Verwerfen Sie dann den Entwurf und beginnen Sie auf dem aktuellen Stand neu.</p>
+  <p>Ist ein Modul in Joomla gerade zum Bearbeiten geöffnet (ausgecheckt), kann es im PageBuilder nicht geändert werden, bis es dort geschlossen wird.</p>
+  <h3>Mehrere Fenster</h3>
+  <p>Ein Entwurf gehört zu einem Benutzer und einer Seite. Wird derselbe Entwurf in einem zweiten Fenster geändert, fordert das erste Fenster zum Neuladen auf, statt Änderungen zu vermischen.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">7</span>Backup – der Rücksetzpunkt</h2>
+  <figure><img src="img/backup.jpg" alt=""><figcaption>Hinweis beim Öffnen des Builders</figcaption></figure>
+  <p>Vor dem Bearbeiten bietet der Builder an, einen <b>Rücksetzpunkt</b> zu erstellen. Sie können ihn jederzeit auch über <span class="btn">Backup</span> in der Kopfzeile anlegen.</p>
+  <ul>
+    <li><b>Gesichert</b> werden das Astroid-Layout des Template-Stils und alle bearbeitbaren Module der darin verwendeten Positionen – mit Inhalt, Einstellungen und Seitenzuordnung.</li>
+    <li>Pro Benutzer gibt es <b>genau ein</b> Backup. Ein neues Backup ersetzt das vorherige ausdrücklich.</li>
+    <li><span class="btn">Backup zurückspielen</span> setzt Layout und gesicherte Module auf diesen Stand zurück. Ein offener Entwurf wird dabei verworfen.</li>
+    <li>Nach <span class="btn">Übernehmen</span> wird das Backup entfernt, da der neue Stand nun der gültige ist.</li>
+    <li>Ein Backup gilt für den Template-Stil, aus dem es stammt. Verwendet die gewählte Seite einen anderen Stil, kann es dort nicht zurückgespielt werden.</li>
+  </ul>
+  <div class="note warn"><strong>Kein Ersatz für ein Website-Backup</strong>Der Rücksetzpunkt enthält keine Bilder, Mediendateien, Beiträge oder Joomla-Einstellungen. Für eine vollständige Sicherung verwenden Sie bitte zusätzlich z. B. Akeeba Backup.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">8</span>Struktur und Layout bearbeiten</h2>
+  <figure class="mid"><img src="img/layout.jpg" alt=""><figcaption>Abschnitt in der Struktur ausgewählt, rechts der Layout-Reiter</figcaption></figure>
+  <div class="cols">
+    <div>
+      <h3 style="margin-top:0">Bereiche auswählen</h3>
+      <p>Klicken Sie einen Bereich in der Vorschau an oder wählen Sie ihn in der <b>Struktur</b>. Die Struktur zeigt alle Abschnitte (Sections); aufgeklappt erscheinen Zeilen, Spalten, Elemente und Module. Das Suchfeld „Bereiche filtern …“ findet Bereiche nach Namen.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Verschieben und Duplizieren</h3>
+      <ul>
+        <li>Abschnitte in der Struktur am Griff (⋮⋮) ziehen oder mit den Pfeiltasten verschieben.</li>
+        <li>Über der Auswahl erscheint eine Leiste mit <span class="btn">Abschnitt ziehen</span>, <span class="btn">Sektion duplizieren</span>, ↑ / ↓ und <span class="btn">Einstellungen</span>.</li>
+        <li>Duplizieren legt eine <b>unabhängige Kopie</b> an – enthaltene Module werden mitkopiert und nur dieser Seite zugeordnet.</li>
+        <li>Joomla-Module werden innerhalb ihrer Modulposition sortiert; Modulpositionen lassen sich in andere Spalten ziehen.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Layout-Reiter</h3>
+      <ul>
+        <li><b>Aufbau:</b> Name, Containerbreite (begrenzt, voll, randlos), seitlicher Rasterabstand.</li>
+        <li><b>Zeilen und Spalten:</b> Zeilen hinzufügen, Spaltenbreite 1–12, Spalten pro Zeile, „Inhalt hinzufügen“ in eine Spalte.</li>
+        <li><b>Sichtbarkeit</b> je Gerätegröße.</li>
+        <li>Bereiche entfernen; Module werden dabei nur von <i>dieser</i> Seite entfernt.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Geschützte Bereiche</strong>Header und Navigation (Menümodule und Header-Positionen) sind geschützt: Sie können nicht entfernt oder dupliziert werden. So kann die Navigation der Website nicht versehentlich verloren gehen.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">9</span>Design: global und je Bereich</h2>
+  <h3 style="margin-top:0">Globales Design</h3>
+  <figure><img src="img/struktur-global.jpg" alt=""><figcaption>„Globales Design“ oben in der Struktur: Farben, Schriften und Navigation der ganzen Website</figcaption></figure>
+  <p>Die Schaltfläche <b>Globales Design</b> öffnet die Einstellungen für den ganzen Template-Stil: Primär- und Sekundärfarbe, Textschrift und Schrift für Überschriften, Navigation (Menüfarbe, Dropdown-Hintergrund, Dropdown-Text, Hintergrund des Mobilmenüs) und Logo-Höhe.</p>
+  <h3>Design eines Bereichs</h3>
+  <figure><img src="img/design.jpg" alt=""><figcaption>Design-Reiter eines Abschnitts mit Hintergrundbild</figcaption></figure>
+  <ul>
+    <li><b>Hintergrund:</b> Farbe, Bild, Video oder Verlauf; Bildgröße und -position, Überlagerungsfarbe und Deckkraft. Bilder und Videos stammen aus der Medienbibliothek.</li>
+    <li><b>Farben und Abstände:</b> Textfarbe, Innen- und Außenabstände, Eckenradius. Farben als Hex-Wert (<code>#RRGGBB</code>) oder über den Farbwähler; mehrere Abstandswerte erst einstellen und dann gemeinsam anwenden.</li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">10</span>Inhalte bearbeiten</h2>
+  <p>Ist ein Modul ausgewählt, zeigt der Reiter <b>Inhalt</b> im Inspektor die passenden Schaltflächen: <span class="btn">Modul bearbeiten</span>, <span class="btn">Joomla-Einstellungen öffnen</span>, <span class="btn">Modul duplizieren</span> und <span class="btn">Von dieser Seite entfernen</span> (siehe Abbildung in Kapitel 5).</p>
+  <figure class="mid"><img src="img/editor.jpg" alt=""><figcaption>Textmodul im visuellen Editor; „HTML / Einbettung“ zeigt den Quellcode</figcaption></figure>
+  <table>
+    <tr><th style="width:28%">Inhalt</th><th>Bearbeitung</th></tr>
+    <tr><td>Textmodul (<code>mod_custom</code>)</td><td>Visueller Editor mit Überschriften, Formatierung, Listen, Links, Bildern und Tabellen. Über „HTML / Einbettung“ lässt sich der Quellcode bearbeiten – z. B. für Karten oder andere eingebettete Inhalte (<code>iframe</code> nur mit http/https-Adresse). „Speichern“ übernimmt in den Entwurf.</td></tr>
+    <tr><td>Astroid-Layout-Modul (<code>mod_astroid_layout</code>)</td><td>Formular mit den Feldern der enthaltenen Astroid-Widgets (Überschrift, Text, Bilder, Links, Icons, Listen …).</td></tr>
+    <tr><td>JP-Vorlagen</td><td>Formular mit allen Feldern der Vorlage (Texte, Bilder, Links, Listen-Einträge) sowie Varianten wie Hintergrund, Abstand und Breite.</td></tr>
+    <tr><td>Andere Joomla-Module (z. B. Beiträge, Anmeldung)</td><td><span class="btn">Joomla-Einstellungen öffnen</span> bearbeitet das Modul im originalen Joomla-Formular. Auswählen, verschieben, duplizieren und von der Seite entfernen geht direkt im PageBuilder.</td></tr>
+  </table>
+  <p><b>Bilder und Videos</b> wählen Sie aus der Joomla-Medienbibliothek (JPG, PNG, WebP, GIF, AVIF; Videos MP4, WebM, OGV). <b>Links</b> dürfen auf Menüeinträge, Anker (<code>#bereich</code>), <code>mailto:</code>, <code>tel:</code>, http(s)-Adressen und Pfade der Website zeigen.</p>
+  <div class="note"><strong>Wo die Änderung landet</strong>Inhaltsänderungen betreffen das Joomla-Modul selbst. Ist ein Modul mehreren Seiten zugeordnet, ändert es sich dort ebenfalls. Für eine abweichende Fassung auf einer Seite duplizieren Sie das Modul zuerst.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">11</span>Inhalte einfügen</h2>
+  <p>Der Dialog <b>Abschnitt oder Inhalt einfügen</b> öffnet sich über <b>Vorlagen</b> in der linken Leiste oder über die <b>+</b>-Schaltflächen in der Vorschau.</p>
+  <ol class="steps">
+    <li><b>Einfügeposition</b> wählen: am Seitenanfang, nach einem bestimmten Abschnitt, am Seitenende oder in eine ausgewählte Spalte.</li>
+    <li>Bei neuen Abschnitten <b>Breite</b> (Inhaltsbreite oder volle Breite) und <b>Spaltenaufteilung</b> wählen. Der Inhalt kommt in die erste Spalte; weitere Spalten füllen Sie danach mit „Inhalt hinzufügen“.</li>
+    <li>Im passenden Reiter eine Vorlage oder ein Modul anklicken. Der neue Inhalt erscheint sofort als Entwurf in der Vorschau und ist ausgewählt.</li>
+  </ol>
+  <p>Jeder eingefügte Inhalt wird als <b>eigenes Joomla-Modul</b> angelegt, das nur der aktuellen Seite zugeordnet ist. Bis zum Übernehmen bleibt es unveröffentlicht; beim Verwerfen wird es wieder gelöscht. Eine Seite kann höchstens 60 Abschnitte haben.</p>
+  <h3>11.1 Vorlagen</h3>
+  <figure><img src="img/vorlagen.jpg" alt=""><figcaption>Reiter „Vorlagen“ mit Kategorie-Filter</figcaption></figure>
+  <p>27 gestaltete Abschnitte mit Beispielinhalten, die sich an Ihr Template anpassen (Farben, Schriften). Sie sind native Astroid-Elemente und lassen sich auch im Astroid-Layout-Editor bearbeiten. Beispielbilder sollten durch eigene ersetzt werden.</p>
+</section>
+
+<section class="chapter">
+  <table class="compact">
+    <tr><th style="width:20%">Kategorie</th><th style="width:28%">Vorlage</th><th>Inhalt</th></tr>
+    <tr><td>Startbereich</td><td>Startbereich</td><td>Großes Bild mit Überschrift, Text und Button – der erste Eindruck.</td></tr>
+    <tr><td rowspan="7">Bilder</td><td>Bilder nebeneinander</td><td>Überschrift und Bilder mit kurzer Bildunterschrift.</td></tr>
+    <tr><td>Galerie mit Großansicht</td><td>Viele Bilder im Raster, Klick öffnet die Großansicht.</td></tr>
+    <tr><td>Portfolio mit Filter</td><td>Bilder nach Gruppen filtern, Großansicht per Klick.</td></tr>
+    <tr><td>Slideshow</td><td>Großformatige Bilder mit Titel, nacheinander gezeigt.</td></tr>
+    <tr><td>Karten-Slider</td><td>Karten mit Bild, Text und Button zum Durchblättern.</td></tr>
+    <tr><td>Bild mit Karte (Slider) <span class="new">neu</span></td><td>Großes Bild mit überlappender Textkarte, als animierte Slideshow.</td></tr>
+    <tr><td>Video (datenschutzfreundlich) <span class="new">neu</span></td><td>YouTube, Vimeo oder eigene Videodatei – externe Videos erst nach Klick.</td></tr>
+    <tr><td rowspan="10">Inhalte</td><td>Text</td><td>Überschrift und Fließtext.</td></tr>
+    <tr><td>Text mit Bild</td><td>Text und Bild nebeneinander – ideal zur Vorstellung.</td></tr>
+    <tr><td>Leistungen mit Icons</td><td>Drei oder vier Leistungen mit Icon, Titel und kurzem Text.</td></tr>
+    <tr><td>Streifen</td><td>Bild und Text abwechselnd links und rechts.</td></tr>
+    <tr><td>Preise / Angebote</td><td>Pakete mit Preis, Leistungen und Button.</td></tr>
+    <tr><td>Preisliste</td><td>Einträge mit Beschreibung und Preis, z. B. Speisekarte.</td></tr>
+    <tr><td>Häufige Fragen</td><td>Aufklappbare Fragen und Antworten (Akkordeon).</td></tr>
+    <tr><td>Switcher / Reiter</td><td>Inhalte auf Reiter verteilt – mit Text und Bild.</td></tr>
+    <tr><td>Beiträge</td><td>Die neuesten Joomla-Beiträge einer Kategorie als Karten.</td></tr>
+    <tr><td>Termine <span class="new">neu</span></td><td>Veranstaltungen als Liste, Karten oder Monatskalender.</td></tr>
+    <tr><td rowspan="5">Vertrauen</td><td>Zähler</td><td>Große Zahlen, die beim Scrollen hochzählen.</td></tr>
+    <tr><td>Fortschrittsbalken</td><td>Werte in Prozent als Balken.</td></tr>
+    <tr><td>Team</td><td>Personen mit Foto, Name und Aufgabe.</td></tr>
+    <tr><td>Bewertungen</td><td>Kundenstimmen mit Sternen und Namen.</td></tr>
+    <tr><td>Zeitleiste</td><td>Stationen mit Jahr, Titel und Text.</td></tr>
+    <tr><td rowspan="4">Kontakt</td><td>Öffnungszeiten &amp; Kontakt</td><td>Öffnungszeiten, Adresse, Telefon und E-Mail.</td></tr>
+    <tr><td>Handlungsaufforderung</td><td>Farbiger Balken mit kurzer Botschaft und Button.</td></tr>
+    <tr><td>Schwebende Kontakt-Buttons</td><td>Telefon, WhatsApp und E-Mail immer sichtbar am Bildschirmrand.</td></tr>
+    <tr><td>Karte / Anfahrt <span class="new">neu</span></td><td>Google Maps oder OpenStreetMap mit Adresskarte – erst nach Klick geladen.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h3 style="margin-top:0">11.2 Die neuen Vorlagen im Detail <span class="new">neu in 0.23.15–0.23.17</span></h3>
+  <p><b>Termine.</b> Jeder Termin hat Datum, Beginn, Ende (optional), Überschrift, Text, Ort, Art (z. B. Workshop), Bild sowie Button-Text und -Ziel. Darstellung als <b>Liste</b>, <b>Karten</b> oder <b>Monatskalender</b> (mit Blättern; auf dem Handy Punkte im Kalender und darunter die Termine des Monats). Termine werden automatisch nach Datum sortiert. Mit „Vergangene Termine: automatisch ausblenden“ verschwinden abgelaufene Termine von selbst – in Liste, Karten und Kalender. Im Builder bleiben sie abgeblendet sichtbar, damit Sie sie bearbeiten oder löschen können. Der Ticket-Button ist ein normaler Link; es gibt keinen Verkauf und kein Formular.</p>
+  <p><b>Bild mit Karte (Slider).</b> Großes Bild mit einer Textkarte (Überschrift, Text, Button), die das Bild überlappt. Für die ganze Vorlage einstellbar: Karte <b>rechts oder links</b>, <b>Hintergrund- und Textfarbe der Karte</b>, Animation beim Erscheinen, Hintergrundfläche (nur oben hinter der Überschrift oder ganzer Abschnitt) sowie <b>automatisch weiterblättern</b> mit der Zeit pro Folie in <b>Millisekunden</b> (1000–60000). Bedienung über Pfeile, Punkte und Wischen; beim Überfahren mit der Maus hält die Slideshow an. Wer im Betriebssystem „weniger Bewegung“ eingestellt hat, sieht keine Animation.</p>
+  <p><b>Video und Karte – Zwei-Klick-Lösung.</b> YouTube, Vimeo, Google Maps und OpenStreetMap werden erst geladen, wenn der Besucher auf <span class="btn">Video abspielen</span> bzw. <span class="btn">Karte laden</span> klickt. Vorher sieht er nur ein Vorschaubild, Ihren Hinweistext und den Link zur Datenschutzerklärung; es werden keine Daten an den Anbieter übertragen. YouTube läuft über <code>youtube-nocookie.com</code>, Vimeo mit „Do not track“. Optional kann der Besucher „Inhalte von … immer laden“ ankreuzen – die Zustimmung gilt dann je Anbieter und lässt sich über „Zustimmung widerrufen“ zurücknehmen. Eigene Videodateien (MP4/WebM aus dem Medienordner) brauchen keine Zustimmung.</p>
+  <ul>
+    <li><b>Video:</b> Seitenverhältnis 16:9, 4:3, 21:9, 1:1 oder 9:16, Ton aus, Endlosschleife, Steuerleiste; bei eigener Datei auch automatisch starten (dann ohne Ton). Aus YouTube- und Vimeo-Links wird nur die Video-Kennung übernommen.</li>
+    <li><b>Karte:</b> Adresse oder Koordinaten, Zoomstufe, Höhe, Kartenart (Google), Graustufen und eine Adresskarte links oder rechts mit „Route planen“. <b>OpenStreetMap benötigt Koordinaten</b> (z. B. <code>50.1106, 8.6822</code>); bei Google Maps genügt die Adresse.</li>
+  </ul>
+  <div class="note"><strong>Im Builder</strong>Videos und Karten von externen Anbietern werden im Builder nie geladen – auch nicht im Modus „Website testen“. Sie sehen dort den Platzhalter; das echte Video bzw. die Karte erscheint auf der Website nach dem Klick.</div>
+  <p><b>Neue Feldtypen.</b> Für diese Vorlagen gibt es im Editor Auswahlfelder für <b>Datum</b>, <b>Uhrzeit</b>, <b>Farbe</b> und <b>Videodatei</b>.</p>
+  <h3>11.3 Astroid-Widgets</h3>
+  <p>Der Reiter „Astroid-Widgets“ ist seit Version 0.23.14 im Einfügen-Dialog vorerst ausgeblendet. Bereits eingefügte Astroid-Widgets bleiben erhalten und lassen sich weiterhin im PageBuilder bearbeiten.</p>
+</section>
+
+<section class="chapter">
+  <h3 style="margin-top:0">11.4 Joomla-Module</h3>
+  <figure><img src="img/module.jpg" alt=""><figcaption>Reiter „Joomla-Module“ mit Suche und Typfilter</figcaption></figure>
+  <p>Der Reiter <b>Joomla-Module</b> listet alle vorhandenen Site-Module, die Sie bearbeiten dürfen – auch solche, die bisher auf anderen Seiten oder gar nicht veröffentlicht sind, und Module, die eine Erweiterung bei ihrer Installation angelegt hat.</p>
+  <ul>
+    <li><b>Suchfeld</b> (Titel, Typ, Position, Notiz) und <b>Filter nach Modultyp</b>.</li>
+    <li>Jede Karte zeigt Modultyp, Position und ob das Modul schon <i>auf dieser Seite</i>, auf mehreren Seiten oder unveröffentlicht ist.</li>
+    <li>Ein Klick fügt eine <b>unabhängige Kopie</b> („… (Kopie)“) ein, die nur dieser Seite zugeordnet ist. Zugriffsebene, Sprache und Moduleinstellungen werden übernommen. <b>Das Original bleibt unverändert.</b></li>
+    <li>Nicht angeboten werden Menü- und Header-Module, Module im Papierkorb, unveröffentlichte Entwürfe des PageBuilders und Astroid-Layout-Module ohne Layoutdatei.</li>
+  </ul>
+  <p>Die Kopie bearbeiten Sie wie jedes Modul: Textmodule und Astroid-Layouts direkt im PageBuilder, alle anderen über <span class="btn">Joomla-Einstellungen öffnen</span>. Wurde ein Modul nie konfiguriert, erhält die Kopie die Standardeinstellungen des Modultyps.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">12</span>Themes-Bibliothek</h2>
+  <figure><img src="img/themes.jpg" alt=""><figcaption>Themes-Bibliothek in der linken Leiste</figcaption></figure>
+  <p>Unter <b>Themes</b> legen Sie dauerhafte Sicherungen Ihres Designs in einer persönlichen Bibliothek ab – unabhängig vom einzelnen Backup.</p>
+  <ul>
+    <li><b>Theme speichern:</b> Namen eingeben und Quelle wählen – „Gespeicherter Seitenstand“ (aktueller veröffentlichter Stand) oder „Vorhandenes Backup“. Offene Änderungen bitte vorher übernehmen oder verwerfen.</li>
+    <li><b>Meine Themes</b> zeigt jeden Eintrag mit Template, Stil-ID und Datum.</li>
+    <li><b>JSON herunterladen</b> speichert das Theme als Datei – zum Archivieren oder Weitergeben.</li>
+    <li>Bis zu 50 Themes pro Benutzer. Gesichert werden Layout und Module; Bilder bleiben verknüpft und sind nicht als Dateien enthalten.</li>
+  </ul>
+  <div class="note"><strong>Hinweis</strong>Das Zurückspielen und Laden kompletter Themes ist in dieser Version noch nicht enthalten. Zum Zurücksetzen nutzen Sie das Backup (Kapitel 7).</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">13</span>Gerätegrößen und Vorschau</h2>
+  <figure><img src="img/tablet.jpg" alt=""><figcaption>Vorschau in der Gerätegröße „MD · Tablet“; im Layout-Reiter erscheint die Sichtbarkeit für diese Größe</figcaption></figure>
+  <p>Über die Auswahl in der Werkzeugleiste wird die Vorschau in der Breite der jeweiligen Astroid-Gerätegröße angezeigt. Einstellungen für Raster, Abstände und Sichtbarkeit gelten dann nur für diese Größe; „Default“ ist die Grundeinstellung für alle.</p>
+  <table class="compact">
+    <tr><th style="width:30%">Auswahl</th><th>Bedeutung</th><th style="width:30%">Auswahl</th><th>Bedeutung</th></tr>
+    <tr><td>Default · alle Geräte</td><td>Grundeinstellung</td><td>LG</td><td>unter 1200 px</td></tr>
+    <tr><td>XXL</td><td>bis 1600 px</td><td>MD · Tablet</td><td>unter 992 px</td></tr>
+    <tr><td>XL</td><td>unter 1400 px</td><td>SM / XS · Mobil</td><td>unter 768 px / 576 px</td></tr>
+  </table>
+  <h3>Wie die Vorschau entsteht</h3>
+  <p>Der PageBuilder lädt die echte Joomla-Seite mit Ihrem Entwurf über ein kurzzeitig gültiges, signiertes Token. Seitenskripte werden aus Sicherheitsgründen entfernt; nur Astroid-Navigation, UIkit und die JP-Vorlagen laufen in der Vorschau. Mit <span class="btn">Website testen</span> lassen sich Menüs, Slideshows, Kalender und andere Funktionen ausprobieren; im Modus „Bearbeiten“ dient die Maus zum Auswählen. Dropdown-Menüs funktionieren in der Vorschau nur mit Astroid 3.5 oder neuer (siehe Kapitel 2). Links öffnen keine anderen Seiten – zum Wechseln nutzen Sie „Seite bearbeiten“.</p>
+  <div class="note"><strong>Lokale Testumgebung</strong>Unterstützt ein lokaler Server (z. B. <code>localhost</code>) kein HTTPS, öffnen Sie das Joomla-Backend über <code>http://</code>. Seit Version 0.23.1 erscheint die Vorschau auf lokalen Adressen (<code>localhost</code>, <code>*.test</code>, <code>*.local</code>, private IP-Adressen) auch in aktuellen Chrome- und Edge-Versionen vollständig gestaltet.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">14</span>Sicherheit und Datenschutz</h2>
+  <ul>
+    <li><b>Nur angemeldete Administratoren:</b> Alle Aktionen erfordern eine Backend-Sitzung mit gültigem Sicherheits-Token (Schutz vor CSRF) und die passenden Joomla-Rechte.</li>
+    <li><b>Private Entwürfe:</b> Entwürfe, Backups und Themes gehören jeweils einem Benutzer und sind für andere nicht sichtbar.</li>
+    <li><b>Gefilterte Eingaben:</b> HTML wird mit den Joomla-Textfiltern der Benutzergruppe und einem zusätzlichen Filter bereinigt; Skripte, Formulare und unsichere Attribute werden entfernt. Texte in Vorlagen werden als reiner Text gespeichert und bei der Ausgabe maskiert.</li>
+    <li><b>Abgesicherte Vorschau:</b> Signiertes, maximal zwei Minuten gültiges Token; Content-Security-Policy; keine Seitenskripte. Auf öffentlichen Servern läuft die Vorschau zusätzlich in einem vollständig abgeschotteten Rahmen.</li>
+    <li><b>Sicheres Schreiben:</b> Dateien werden gesperrt, Datenbankänderungen laufen in Transaktionen; schlägt etwas fehl, werden geschriebene Dateien zurückgesetzt und neu angelegte Module wieder entfernt.</li>
+    <li><b>Keine externen Dienste:</b> Der PageBuilder sendet keine Daten an Dritte. Die vorbereitete Lizenzverknüpfung ist noch ohne Funktion.</li>
+    <li><b>Externe Inhalte nur nach Zustimmung:</b> Videos von YouTube/Vimeo und Karten von Google Maps/OpenStreetMap werden erst nach einem Klick des Besuchers geladen. Die Adressen baut der PageBuilder selbst aus Video-Kennung bzw. Adresse und Koordinaten zusammen; andere Seiten können nicht eingebettet werden. Ein gemerktes „immer laden“ speichert nur einen Eintrag im Browser des Besuchers und lässt sich widerrufen.</li>
+  </ul>
+  <p>Fehlermeldungen im Builder enthalten keine internen Details. Bei unerwarteten Fehlern wird eine <b>Fehlerkennung</b> angezeigt (z. B. „Der Entwurf konnte nicht verarbeitet werden. Fehlerkennung: 1493a22510“). Die technische Ursache steht dann unter dieser Kennung in <code>administrator/logs/jpai-errors.php</code>.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">15</span>Häufige Fragen und Problemlösung</h2>
+  <table>
+    <tr><th style="width:38%">Meldung / Frage</th><th>Ursache und Lösung</th></tr>
+    <tr><td>Vorschau bleibt leer oder erscheint ohne Gestaltung</td><td>Auf einem lokalen Server ohne HTTPS das Backend über <code>http://</code> öffnen und mindestens Version 0.23.1 verwenden. Auf Live-Servern prüfen, ob die Website vom Server aus erreichbar ist und nicht weiterleitet.</td></tr>
+    <tr><td>„Der Entwurf konnte nicht verarbeitet werden. Fehlerkennung: …“</td><td>Unerwarteter Fehler; es wurde nichts übernommen. Die Kennung in <code>administrator/logs/jpai-errors.php</code> suchen. Beim Einfügen von Joomla-Modulen ohne gespeicherte Einstellungen trat dies bis 0.23.1 auf – behoben in 0.23.2.</td></tr>
+    <tr><td>„Diese Seite hat bereits die maximale Anzahl an Abschnitten.“</td><td>Eine Seite kann höchstens 60 Abschnitte haben. Inhalte in vorhandene Spalten einfügen oder Abschnitte entfernen.</td></tr>
+    <tr><td>„Diese Seite verwendet keinen unterstützten Astroid-Stil.“</td><td>Der Menüeintrag nutzt einen Template-Stil ohne Astroid-Layout. Im Menüeintrag einen Astroid-Stil zuweisen oder im Astroid-Template-Manager das Layout einmal speichern.</td></tr>
+    <tr><td>„Joomla hat diese Seite auf einen anderen Menüeintrag oder Template-Stil umgeleitet.“</td><td>Die Seite leitet weiter (z. B. Alias, Sprachumleitung). Menüeintrag und Template-Stil-Zuordnung prüfen.</td></tr>
+    <tr><td>„Das Modul wird gerade bearbeitet.“</td><td>Das Modul ist in Joomla ausgecheckt. Dort schließen oder unter <b>System → Globales Einchecken</b> freigeben.</td></tr>
+    <tr><td>„… wurde inzwischen geändert. Es wurde nichts überschrieben.“</td><td>Layout oder Modul wurde außerhalb des Entwurfs geändert. Entwurf verwerfen und neu beginnen.</td></tr>
+    <tr><td>„Bitte Änderungen zuerst übernehmen oder verwerfen.“</td><td>Für Backups, Themes und Seitenwechsel muss der Entwurf abgeschlossen sein.</td></tr>
+    <tr><td>„Die Sitzung ist abgelaufen.“</td><td>Backend-Sitzung abgelaufen. Seite neu laden und ggf. neu anmelden.</td></tr>
+    <tr><td>Header oder Menü lassen sich nicht entfernen</td><td>Gewollt: Header und Navigation sind geschützt.</td></tr>
+    <tr><td>Ein Modul fehlt im Reiter „Joomla-Module“</td><td>Fehlende Bearbeitungsrechte, Menü-/Header-Modul, Papierkorb, unveröffentlichter PageBuilder-Entwurf oder Astroid-Layout-Modul ohne Layoutdatei.</td></tr>
+    <tr><td>„Backup zurückspielen“ ist ausgegraut</td><td>Es gibt kein Backup oder es stammt von einem anderen Template-Stil.</td></tr>
+    <tr><td>Installation: „benötigt eine MySQL- oder MariaDB-Datenbank“</td><td>PostgreSQL wird nicht unterstützt.</td></tr>
+    <tr><td>Dropdown- oder Mega-Menü klappt in der Vorschau nicht auf</td><td>Im Modus „Bearbeiten“ gewollt – auf <span class="btn">Website testen</span> umschalten. Geht es auch dort nicht, ist meist ein älteres Astroid Framework (z. B. 3.3.8) installiert: auf 3.5 oder neuer aktualisieren. Auf der Website funktioniert das Menü in jedem Fall.</td></tr>
+    <tr><td>Video oder Karte wird im Builder nicht abgespielt bzw. geladen</td><td>Gewollt: Externe Inhalte lädt der Builder nie. Auf der Website erscheinen sie nach dem Klick des Besuchers.</td></tr>
+    <tr><td>Karte: „Bitte eine Adresse eintragen …“</td><td>Für OpenStreetMap Koordinaten eintragen (Breite, Länge – z. B. per Rechtsklick in OpenStreetMap oder Google Maps).</td></tr>
+    <tr><td>Ein Termin ist auf der Website verschwunden</td><td>Sein Datum liegt in der Vergangenheit und „Vergangene Termine“ steht auf „automatisch ausblenden“. Im Builder ist er weiter abgeblendet sichtbar.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">16</span>Technischer Anhang</h2>
+  <h3 style="margin-top:0">Wo die Daten liegen</h3>
+  <table>
+    <tr><th style="width:44%">Ort</th><th>Inhalt</th></tr>
+    <tr><td><code>media/templates/site/&lt;template&gt;/params/&lt;stil-id&gt;.json</code></td><td>Astroid-Layout und Design des Template-Stils (wird beim Übernehmen geschrieben)</td></tr>
+    <tr><td><code>media/mod_astroid_layout/params/&lt;modul-id&gt;.json</code></td><td>Inhalt der Astroid-Layout-Module (Vorlagen, Widgets)</td></tr>
+    <tr><td><code>#__modules</code>, <code>#__modules_menu</code></td><td>Joomla-Module und ihre Seitenzuordnung</td></tr>
+    <tr><td><code>#__jpai_workspaces</code>, <code>#__jpai_workspace_steps</code></td><td>Offene Entwürfe</td></tr>
+    <tr><td><code>#__jpai_backups</code></td><td>Ein Backup pro Benutzer</td></tr>
+    <tr><td><code>#__jpai_themes</code></td><td>Theme-Bibliothek</td></tr>
+    <tr><td><code>#__jpai_changes</code>, <code>…_design_changes</code>, <code>…_order_changes</code>, <code>…_widget_changes</code>, <code>…_section_changes</code></td><td>Daten älterer Entwurfsarten (Kompatibilität)</td></tr>
+    <tr><td><code>administrator/logs/jpai-errors.php</code></td><td>Technische Fehlerprotokolle mit Fehlerkennung</td></tr>
+  </table>
+  <p>Neu eingefügte Module erhalten eine reservierte Position der Form <code>jpai-template-…</code> und werden im Astroid-Layout über ein Modulpositions-Element eingebunden. So gelten Joomlas Zugriffs-, Sprach- und Menüfilter wie bei jedem anderen Modul.</p>
+  <h3>Versionshinweise</h3>
+  <table>
+    <tr><th style="width:16%">Version</th><th>Änderungen</th></tr>
+    <tr><td>0.23.17</td><td>Neue Vorlagen „Video (datenschutzfreundlich)“ (YouTube über youtube-nocookie.com, Vimeo mit „Do not track“, eigene MP4/WebM-Datei) und „Karte / Anfahrt“ (Google Maps oder OpenStreetMap, ein Standort, Adresskarte mit Routen-Link). Externe Inhalte werden erst nach Klick geladen; „Immer laden“ ist je Anbieter optional und lässt sich widerrufen. Im Builder wird nie etwas von außen geladen. Neuer Feldtyp Videodatei.</td></tr>
+    <tr><td>0.23.16</td><td>Neue Vorlage „Bild mit Karte (Slider)“: großes Bild mit überlappender Textkarte (Karte rechts oder links), Hintergrund- und Textfarbe der Karte frei wählbar, Animation beim Erscheinen, Pfeile, Punkte und Wischen, optional automatisch weiterblättern mit Zeit in Millisekunden. Termine: „Vergangene Termine ausblenden“ gilt jetzt auch im Monatskalender. Neuer Feldtyp Farbe.</td></tr>
+    <tr><td>0.23.15</td><td>Neue Vorlage „Termine“: Veranstaltungen als Liste, Karten oder Monatskalender mit Datum, Uhrzeit, Ort, Art, Bild und Button. Vergangene Termine werden automatisch ausgeblendet (im Builder abgeblendet sichtbar). Auf dem Handy zeigt der Kalender Punkte und darunter die Termine des Monats. Neue Feldtypen Datum und Uhrzeit.</td></tr>
+    <tr><td>0.23.14</td><td>Der Reiter „Astroid-Widgets“ im Einfügen-Dialog ist vorerst ausgeblendet; vorhandene Astroid-Widgets bleiben bearbeitbar.</td></tr>
+    <tr><td>0.23.12–13</td><td>Oberfläche: Hintergrundtyp zeigt „Ohne Hintergrund“ korrekt, Werkzeug- und Pfadleiste brechen bei offenen Seitenleisten nicht mehr um, breitere Auswahlfelder, sichtbarer Farbknopf im dunklen Modus.</td></tr>
+    <tr><td>0.23.2</td><td>Joomla-Module ohne gespeicherte Einstellungen (z. B. von Erweiterungen bei der Installation angelegt) lassen sich einfügen und duplizieren. Astroid-Layout-Module ohne Layoutdatei werden in der Auswahl ausgeblendet. Verwerfen entfernt auch die Sperrdateien gelöschter Module.</td></tr>
+    <tr><td>0.23.1</td><td>Vorschau auf lokalen Servern (localhost, *.test, *.local, private IP-Adressen) wieder vollständig gestaltet: Aktuelle Chrome- und Edge-Versionen blockieren dort Stylesheets und Bilder in abgeschotteten Rahmen.</td></tr>
+    <tr><td>0.23.0</td><td>Neuer Reiter „Joomla-Module“: vorhandene Module als unabhängige Kopie nur für die aktuelle Seite einfügen. Duplizieren funktioniert jetzt auch für Module ohne eigenen Textinhalt (z. B. „Neueste Beiträge“).</td></tr>
+    <tr><td>0.22.8</td><td>Sicherheits- und Kompatibilitätsprüfung für Joomla 5 und 6: abgesicherter Vorschau-Schlüssel, robustere Fehlerbehandlung, schnellere Frontend-Ausgabe für Seiten ohne JP-Vorlagen, moderne Joomla-Cache-API, Installationsprüfung (Joomla 5/6, MySQL/MariaDB), Installation über die Joomla-Kommandozeile möglich.</td></tr>
+  </table>
+</section>
+
+</body>
+</html>
