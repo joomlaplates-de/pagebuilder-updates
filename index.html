@@ -6,7 +6,7 @@
 <title>JP PageBuilder – Dokumentation</title>
 <style>
 @page { size: A4; margin: 20mm 18mm 20mm 18mm;
-  @bottom-left { content: "JP PageBuilder 0.23.17 · Dokumentation"; font: 8pt "Segoe UI", Arial, sans-serif; color: #8a8fa3; }
+  @bottom-left { content: "JP PageBuilder 0.24.2 · Dokumentation"; font: 8pt "Segoe UI", Arial, sans-serif; color: #8a8fa3; }
   @bottom-right { content: "Seite " counter(page) " von " counter(pages); font: 8pt "Segoe UI", Arial, sans-serif; color: #8a8fa3; } }
 @page cover { margin: 0; @bottom-left { content: none } @bottom-right { content: none } }
 :root { --accent:#6858ec; --accent-soft:#eeecfd; --ink:#1e2130; --muted:#5d6275; --line:#dfe1ea; --warn:#fff6e5; --warn-line:#f0b44c; }
@@ -60,7 +60,7 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; backgr
   <h1>JP PageBuilder</h1>
   <div class="sub">Benutzer- und Administratorhandbuch für den visuellen Seiten-Editor für Joomla 5 und 6 mit dem Astroid Framework</div>
   <img class="shot" src="img/uebersicht.jpg" alt="">
-  <div class="meta">Version 0.23.17<br>Stand: 23. Oktober 2026<br>Joomlaplates</div>
+  <div class="meta">Version 0.24.2<br>Stand: 3. November 2026<br>Joomlaplates</div>
 </div>
 
 <section class="chapter">
@@ -121,10 +121,11 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; backgr
   <h3>Installation und Update</h3>
   <ol class="steps">
     <li>Im Joomla-Backend <b>System → Installieren → Erweiterungen</b> öffnen.</li>
-    <li>Die Datei <code>JP-PageBuilder-0.23.17.zip</code> hochladen. Ein Update wird genauso installiert – vorhandene Daten bleiben erhalten.</li>
+    <li>Die Datei aus dem Kundenbereich (z. B. <code>JP-PageBuilder-0.24.2.zip</code>) hochladen. Ein Update wird genauso installiert – vorhandene Daten bleiben erhalten.</li>
     <li>Nach der Installation unter <b>Komponenten → JP PageBuilder</b> das Dashboard öffnen.</li>
   </ol>
   <div class="note warn"><strong>Astroid Framework aktuell halten</strong>Erforderlich ist Astroid 3.5 oder neuer (getestet mit 3.5.3). Mit älteren Versionen wie 3.3.8 klappen Menüs in der Vorschau nicht auf; die Website selbst ist nicht betroffen. Version prüfen unter <b>System → Verwalten → Erweiterungen</b> („Astroid“, Typ <i>Bibliothek</i>) – das <b>Framework</b> aktualisieren, nicht nur das Template.</div>
+  <div class="note"><strong>Neue Versionen</strong>Updates werden immer von Hand installiert; der PageBuilder nutzt keinen Joomla-Update-Server. Gibt es eine neue Version, erscheint im Builder und im Dashboard neben der Versionsnummer ein grüner Hinweis <b>„Neue Version …“</b>. Ein Klick öffnet den Kundenbereich auf joomlaplates.de zum Herunterladen. Was sich geändert hat, steht im <a href="https://github.com/joomlaplates-de/pagebuilder-updates/blob/main/CHANGELOG.md">Changelog</a>.</div>
   <div class="note"><strong>Vor einem Update</strong>Offene Entwürfe vorher übernehmen oder verwerfen. Sonst wird die automatische Umstellung älterer Vorlagen auf das nächste Update verschoben (mit Hinweis).</div>
   <div class="note warn"><strong>Umstieg vom Vorgänger</strong>War früher „JP Astroid PageBuilder“ (<code>com_joomlaplatesai</code>) installiert, muss es zuerst deinstalliert werden. Die Installation weist darauf hin.</div>
   <h3>Deinstallation</h3>
@@ -151,8 +152,8 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; backgr
   <ul>
     <li><b>Pagebuilder öffnen</b> startet die Arbeitsoberfläche.</li>
     <li><b>So funktioniert es</b> fasst den Ablauf in drei Schritten zusammen: Seite wählen, Inhalte und Design bearbeiten, prüfen und übernehmen.</li>
-    <li><b>Lizenz &amp; Website</b> zeigt die aktuelle Domain. Die Lizenzverknüpfung ist vorbereitet, aber noch ohne Funktion – es wird nichts gesendet oder geprüft.</li>
-    <li>Die Versionsnummer oben (z. B. <b>v0.23.17</b>) entspricht der installierten Komponente; in der Fußzeile sehen Sie, ob das Astroid Framework gefunden wurde.</li>
+    <li><b>Hilfe &amp; Infos</b> verlinkt das Handbuch (PDF), das Support-Forum und den Changelog. Alle drei öffnen sich in einem neuen Fenster. Das Handbuch gibt es auch online zum Lesen: <a href="https://joomlaplates-de.github.io/pagebuilder-updates/">joomlaplates-de.github.io/pagebuilder-updates</a>.</li>
+    <li>Die Versionsnummer oben (z. B. <b>v0.24.2</b>) entspricht der installierten Komponente. Ist eine neuere Version erschienen, steht daneben der grüne Hinweis „Neue Version …“ (siehe Kapitel 2). In der Fußzeile sehen Sie, ob das Astroid Framework gefunden wurde.</li>
   </ul>
 </section>
 
@@ -327,7 +328,7 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; backgr
 
 <section class="chapter">
   <h3 style="margin-top:0">11.2 Die neuen Vorlagen im Detail <span class="new">neu in 0.23.15–0.23.17</span></h3>
-  <p><b>Termine.</b> Jeder Termin hat Datum, Beginn, Ende (optional), Überschrift, Text, Ort, Art (z. B. Workshop), Bild sowie Button-Text und -Ziel. Darstellung als <b>Liste</b>, <b>Karten</b> oder <b>Monatskalender</b> (mit Blättern; auf dem Handy Punkte im Kalender und darunter die Termine des Monats). Termine werden automatisch nach Datum sortiert. Mit „Vergangene Termine: automatisch ausblenden“ verschwinden abgelaufene Termine von selbst – in Liste, Karten und Kalender. Im Builder bleiben sie abgeblendet sichtbar, damit Sie sie bearbeiten oder löschen können. Der Ticket-Button ist ein normaler Link; es gibt keinen Verkauf und kein Formular.</p>
+  <p><b>Termine.</b> Jeder Termin hat Datum, Beginn, Ende (optional), Überschrift, Text, Ort, Art (z. B. Workshop), Bild sowie Button-Text und -Ziel. Darstellung als <b>Liste</b>, <b>Karten</b> oder <b>Monatskalender</b> (mit Blättern; auf dem Handy Punkte im Kalender und darunter die Termine des Monats) oder als <b>Tagesansicht</b> mit Vor/Zurück und „Heute“. Mit „Ansicht für Besucher: Besucher können wechseln“ erhalten Besucher einen Umschalter Liste / Kacheln / Monat / Tag; ihre Wahl merkt sich der Browser. Ein Klick auf einen Tag im Monatskalender öffnet diesen Tag. Termine werden automatisch nach Datum sortiert. Mit „Vergangene Termine: automatisch ausblenden“ verschwinden abgelaufene Termine von selbst – in Liste, Karten und Kalender. Im Builder bleiben sie abgeblendet sichtbar, damit Sie sie bearbeiten oder löschen können. Der Ticket-Button ist ein normaler Link; es gibt keinen Verkauf und kein Formular.</p>
   <p><b>Bild mit Karte (Slider).</b> Großes Bild mit einer Textkarte (Überschrift, Text, Button), die das Bild überlappt. Für die ganze Vorlage einstellbar: Karte <b>rechts oder links</b>, <b>Hintergrund- und Textfarbe der Karte</b>, Animation beim Erscheinen, Hintergrundfläche (nur oben hinter der Überschrift oder ganzer Abschnitt) sowie <b>automatisch weiterblättern</b> mit der Zeit pro Folie in <b>Millisekunden</b> (1000–60000). Bedienung über Pfeile, Punkte und Wischen; beim Überfahren mit der Maus hält die Slideshow an. Wer im Betriebssystem „weniger Bewegung“ eingestellt hat, sieht keine Animation.</p>
   <p><b>Video und Karte – Zwei-Klick-Lösung.</b> YouTube, Vimeo, Google Maps und OpenStreetMap werden erst geladen, wenn der Besucher auf <span class="btn">Video abspielen</span> bzw. <span class="btn">Karte laden</span> klickt. Vorher sieht er nur ein Vorschaubild, Ihren Hinweistext und den Link zur Datenschutzerklärung; es werden keine Daten an den Anbieter übertragen. YouTube läuft über <code>youtube-nocookie.com</code>, Vimeo mit „Do not track“. Optional kann der Besucher „Inhalte von … immer laden“ ankreuzen – die Zustimmung gilt dann je Anbieter und lässt sich über „Zustimmung widerrufen“ zurücknehmen. Eigene Videodateien (MP4/WebM aus dem Medienordner) brauchen keine Zustimmung.</p>
   <ul>
@@ -378,6 +379,8 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; backgr
   </table>
   <h3>Wie die Vorschau entsteht</h3>
   <p>Der PageBuilder lädt die echte Joomla-Seite mit Ihrem Entwurf über ein kurzzeitig gültiges, signiertes Token. Seitenskripte werden aus Sicherheitsgründen entfernt; nur Astroid-Navigation, UIkit und die JP-Vorlagen laufen in der Vorschau. Mit <span class="btn">Website testen</span> lassen sich Menüs, Slideshows, Kalender und andere Funktionen ausprobieren; im Modus „Bearbeiten“ dient die Maus zum Auswählen. Dropdown-Menüs funktionieren in der Vorschau nur mit Astroid 3.5 oder neuer (siehe Kapitel 2). Links öffnen keine anderen Seiten – zum Wechseln nutzen Sie „Seite bearbeiten“.</p>
+  <div class="note"><strong>Website offline</strong>Ist die Website in Joomla offline geschaltet, zeigt die Vorschau trotzdem die echte Seite – für Benutzer mit dem Joomla-Recht „Offline-Zugang“ (<code>core.login.offline</code>, bei Administratoren üblich). Besucher sehen weiter die Offline-Seite. Fehlt das Recht, erscheint im Builder eine Meldung statt der Vorschau.</div>
+  <div class="note"><strong>Cookie-Banner und Popups</strong>Cookie-Banner und andere Overlays werden in der Vorschau automatisch ausgeblendet, weil sie sich dort ohne die entfernten Seitenskripte nicht wegklicken ließen. Auf der Website bleiben sie unverändert.</div>
   <div class="note"><strong>Lokale Testumgebung</strong>Unterstützt ein lokaler Server (z. B. <code>localhost</code>) kein HTTPS, öffnen Sie das Joomla-Backend über <code>http://</code>. Seit Version 0.23.1 erscheint die Vorschau auf lokalen Adressen (<code>localhost</code>, <code>*.test</code>, <code>*.local</code>, private IP-Adressen) auch in aktuellen Chrome- und Edge-Versionen vollständig gestaltet.</div>
 </section>
 
@@ -389,7 +392,7 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; backgr
     <li><b>Gefilterte Eingaben:</b> HTML wird mit den Joomla-Textfiltern der Benutzergruppe und einem zusätzlichen Filter bereinigt; Skripte, Formulare und unsichere Attribute werden entfernt. Texte in Vorlagen werden als reiner Text gespeichert und bei der Ausgabe maskiert.</li>
     <li><b>Abgesicherte Vorschau:</b> Signiertes, maximal zwei Minuten gültiges Token; Content-Security-Policy; keine Seitenskripte. Auf öffentlichen Servern läuft die Vorschau zusätzlich in einem vollständig abgeschotteten Rahmen.</li>
     <li><b>Sicheres Schreiben:</b> Dateien werden gesperrt, Datenbankänderungen laufen in Transaktionen; schlägt etwas fehl, werden geschriebene Dateien zurückgesetzt und neu angelegte Module wieder entfernt.</li>
-    <li><b>Keine externen Dienste:</b> Der PageBuilder sendet keine Daten an Dritte. Die vorbereitete Lizenzverknüpfung ist noch ohne Funktion.</li>
+    <li><b>Keine Daten an Dritte:</b> Der PageBuilder überträgt keine Inhalte, Benutzer- oder Lizenzdaten. Die einzige Verbindung nach außen ist der Versionshinweis: Höchstens einmal am Tag ruft der Server eine öffentliche Datei mit der aktuellen Versionsnummer bei GitHub ab (<code>raw.githubusercontent.com</code>). Dabei werden nur die bei jedem Abruf üblichen technischen Angaben übermittelt (z. B. die IP-Adresse des Servers). Die Prüfung läuft erst, wenn ein Administrator das Dashboard oder den Builder öffnet.</li>
     <li><b>Externe Inhalte nur nach Zustimmung:</b> Videos von YouTube/Vimeo und Karten von Google Maps/OpenStreetMap werden erst nach einem Klick des Besuchers geladen. Die Adressen baut der PageBuilder selbst aus Video-Kennung bzw. Adresse und Koordinaten zusammen; andere Seiten können nicht eingebettet werden. Ein gemerktes „immer laden“ speichert nur einen Eintrag im Browser des Besuchers und lässt sich widerrufen.</li>
   </ul>
   <p>Fehlermeldungen im Builder enthalten keine internen Details. Bei unerwarteten Fehlern wird eine <b>Fehlerkennung</b> angezeigt (z. B. „Der Entwurf konnte nicht verarbeitet werden. Fehlerkennung: 1493a22510“). Die technische Ursache steht dann unter dieser Kennung in <code>administrator/logs/jpai-errors.php</code>.</p>
@@ -400,6 +403,9 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; backgr
   <table>
     <tr><th style="width:38%">Meldung / Frage</th><th>Ursache und Lösung</th></tr>
     <tr><td>Vorschau bleibt leer oder erscheint ohne Gestaltung</td><td>Auf einem lokalen Server ohne HTTPS das Backend über <code>http://</code> öffnen und mindestens Version 0.23.1 verwenden. Auf Live-Servern prüfen, ob die Website vom Server aus erreichbar ist und nicht weiterleitet.</td></tr>
+    <tr><td>Website ist offline geschaltet, die Vorschau zeigt eine Meldung</td><td>Dem Benutzer fehlt das Recht „Offline-Zugang“. Unter <b>System → Globale Konfiguration → Berechtigungen</b> für seine Gruppe erlauben oder die Website online schalten.</td></tr>
+    <tr><td>Cookie-Banner verdeckt die Vorschau</td><td>Ab Version 0.23.24 werden Banner und Overlays in der Vorschau automatisch ausgeblendet. Auf ältere Versionen ein Update einspielen.</td></tr>
+    <tr><td>Grüner Hinweis „Neue Version …“</td><td>Eine neuere Version ist erschienen. Klick öffnet den Kundenbereich; das Paket dort herunterladen und über <b>System → Installieren → Erweiterungen</b> einspielen.</td></tr>
     <tr><td>„Der Entwurf konnte nicht verarbeitet werden. Fehlerkennung: …“</td><td>Unerwarteter Fehler; es wurde nichts übernommen. Die Kennung in <code>administrator/logs/jpai-errors.php</code> suchen. Beim Einfügen von Joomla-Modulen ohne gespeicherte Einstellungen trat dies bis 0.23.1 auf – behoben in 0.23.2.</td></tr>
     <tr><td>„Diese Seite hat bereits die maximale Anzahl an Abschnitten.“</td><td>Eine Seite kann höchstens 60 Abschnitte haben. Inhalte in vorhandene Spalten einfügen oder Abschnitte entfernen.</td></tr>
     <tr><td>„Diese Seite verwendet keinen unterstützten Astroid-Stil.“</td><td>Der Menüeintrag nutzt einen Template-Stil ohne Astroid-Layout. Im Menüeintrag einen Astroid-Stil zuweisen oder im Astroid-Template-Manager das Layout einmal speichern.</td></tr>
@@ -437,6 +443,11 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; backgr
   <h3>Versionshinweise</h3>
   <table>
     <tr><th style="width:16%">Version</th><th>Änderungen</th></tr>
+    <tr><td>0.24.0–0.24.2</td><td>Dashboard: „Hilfe &amp; Infos“ mit Handbuch (PDF), Support-Forum und Changelog ersetzt den Lizenz-Platzhalter; alle Links öffnen ein neues Fenster. Das Handbuch öffnet direkt im Browser und ist zusätzlich online lesbar. Der Hinweis „Neue Version …“ führt direkt zum Download im Kundenbereich.</td></tr>
+    <tr><td>0.23.24</td><td>Cookie-Banner und andere Overlays blockieren die Builder-Vorschau nicht mehr; sie werden dort automatisch ausgeblendet (bekannte Banner wie reDim CookieHint, Cookiebot, Complianz, Borlabs, Usercentrics, OneTrust und Klaro entfernt bereits der Server).</td></tr>
+    <tr><td>0.23.21</td><td>Builder bei „Website offline“: Die Vorschau zeigt die echte Seite für Benutzer mit dem Recht „Offline-Zugang“; fehlt es, erscheint eine klare Meldung.</td></tr>
+    <tr><td>0.23.18–0.23.23</td><td>Hinweis „Neue Version …“ im Builder und Dashboard, Prüfung höchstens einmal am Tag über eine öffentliche Versionsdatei auf GitHub. Der Joomla-Update-Server ist entfernt, weil Updates von Hand installiert werden; alte Update-Quellen werden beim Installieren gelöscht.</td></tr>
+    <tr><td>0.23.19–0.23.20</td><td>Termine: Option „Ansicht für Besucher“ mit Umschalter Liste / Kacheln / Monat / Tag, neue Tagesansicht, für Handys optimierte Leisten, dezentere Farben (nur der Aktions-Button in der Primärfarbe).</td></tr>
     <tr><td>0.23.17</td><td>Neue Vorlagen „Video (datenschutzfreundlich)“ (YouTube über youtube-nocookie.com, Vimeo mit „Do not track“, eigene MP4/WebM-Datei) und „Karte / Anfahrt“ (Google Maps oder OpenStreetMap, ein Standort, Adresskarte mit Routen-Link). Externe Inhalte werden erst nach Klick geladen; „Immer laden“ ist je Anbieter optional und lässt sich widerrufen. Im Builder wird nie etwas von außen geladen. Neuer Feldtyp Videodatei.</td></tr>
     <tr><td>0.23.16</td><td>Neue Vorlage „Bild mit Karte (Slider)“: großes Bild mit überlappender Textkarte (Karte rechts oder links), Hintergrund- und Textfarbe der Karte frei wählbar, Animation beim Erscheinen, Pfeile, Punkte und Wischen, optional automatisch weiterblättern mit Zeit in Millisekunden. Termine: „Vergangene Termine ausblenden“ gilt jetzt auch im Monatskalender. Neuer Feldtyp Farbe.</td></tr>
     <tr><td>0.23.15</td><td>Neue Vorlage „Termine“: Veranstaltungen als Liste, Karten oder Monatskalender mit Datum, Uhrzeit, Ort, Art, Bild und Button. Vergangene Termine werden automatisch ausgeblendet (im Builder abgeblendet sichtbar). Auf dem Handy zeigt der Kalender Punkte und darunter die Termine des Monats. Neue Feldtypen Datum und Uhrzeit.</td></tr>
