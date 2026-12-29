@@ -2,6 +2,10 @@
 
 Alle Änderungen am JP PageBuilder (Joomla 5/6, Astroid Framework). Neueste Version oben.
 
+## 0.24.3 – 2026-12-29
+
+- Fixed database collation compatibility issues between MySQL and MariaDB that could prevent website restoration using Akeeba Backup.
+
 ## 0.24.2 – 2026-11-03
 
 - **Handbuch öffnet direkt im Browser:** Der Link „Handbuch (PDF)“ öffnet das PDF jetzt ohne GitHub-Oberfläche im
