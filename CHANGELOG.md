@@ -2,6 +2,15 @@
 
 Alle Änderungen am JP PageBuilder (Joomla 5/6, Astroid Framework). Neueste Version oben.
 
+## 0.24.5 – 2026-12-30
+
+- Fixed “There is no active transaction” when inserting templates or modules and duplicating modules or sections with Joomla’s PDO MySQL driver on MySQL and MariaDB.
+
+## 0.24.4 – 2026-12-29
+
+- Added the JoomlaPlates security policy and private vulnerability reporting instructions.
+- Version notifications now use the central JoomlaPlates feed. Updates are still installed manually.
+
 ## 0.24.3 – 2026-12-29
 
 - Fixed database collation compatibility issues between MySQL and MariaDB that could prevent website restoration using Akeeba Backup.
