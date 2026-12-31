@@ -2,6 +2,12 @@
 
 Alle Änderungen am JP PageBuilder (Joomla 5/6, Astroid Framework). Neueste Version oben.
 
+## 0.24.6 – 2026-12-31
+
+- Fixed website previews when Joomla URL rewriting removes index.php.
+- Added a read-only preview for new Astroid styles with bundled template defaults. No layout module or section is required.
+- Improved preview diagnostics for redirects, access restrictions, server errors, oversized pages and missing plugin headers. The backup dialog now waits for the preview to start.
+
 ## 0.24.5 – 2026-12-30
 
 - Fixed “There is no active transaction” when inserting templates or modules and duplicating modules or sections with Joomla’s PDO MySQL driver on MySQL and MariaDB.
